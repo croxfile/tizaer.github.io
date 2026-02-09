@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tizaer</title>
+    
+    <!-- Logo en la pestaña (Favicon) -->
+    <link rel="icon" type="image/png" href="logo.png">
+    
+    <!-- Fuente Moderna -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome para Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #00d4ff;
+            --primary-dark: #00a8cc;
+            --dark-bg: #0a0a0a;
+            --dark-card: #161616;
+            --light-text: #f8f9fa;
+            --gray-text: #a0a0a0;
+            --border: rgba(255, 255, 255, 0.1);
+            --whatsapp: #25d366;
+            --instagram: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Estilos Generales */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            line-height: 1.6; 
+            color: var(--light-text); 
+            background-color: var(--dark-bg);
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* Animación de entrada */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reveal { opacity: 0; transition: all 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); animation: fadeInUp 0.8s ease forwards; }
+
+        /* Barra de Navegación */
+        nav {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            color: white;
+            padding: 1rem 8%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .logo { 
+            font-size: 1.8rem; 
+            font-weight: 800; 
+            color: var(--primary); 
+            letter-spacing: -1px;
+            text-decoration: none;
+        }
+
+        nav ul { display: flex; list-style: none; gap: 25px; }
+        nav ul li a { 
+            color: rgba(255,255,255,0.7); 
+            text-decoration: none; 
+            font-size: 0.95rem; 
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        nav ul li a:hover { color: var(--primary); }
+
+        /* Hero Section */
+        #inicio {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), 
+                        url('banner-inicio.jpg'), 
+                        url(''); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        #inicio h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); font-weight: 800; line-height: 1.1; margin-bottom: 15px; }
+        #inicio p { font-size: 1.2rem; margin-bottom: 30px; color: var(--gray-text); }
+
+        .btn-cta {
+            background: var(--primary);
+            color: #000;
+            padding: 16px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            box-shadow: 0 10px 20px rgba(0, 212, 255, 0.2);
+            transition: var(--transition);
+        }
+        .btn-cta:hover { transform: translateY(-3px); box-shadow: 0 15px 25px rgba(0, 212, 255, 0.4); }
+
+        /* Secciones */
+        section { padding: 100px 8%; }
+        h2 { text-align: center; margin-bottom: 50px; font-size: 2.8rem; font-weight: 800; color: white; }
+
+        /* Catálogo */
+        .grid-catalogo {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .producto { 
+            background: var(--dark-card);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid var(--border);
+            padding: 12px;
+            text-align: center;
+        }
+        .producto:hover { transform: translateY(-10px); border-color: var(--primary); box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+        
+        .img-container {
+            width: 100%;
+            height: 350px;
+            overflow: hidden; 
+            border-radius: 15px;
+        }
+
+        .producto img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); 
+        }
+
+        .producto:hover img { transform: scale(1.08); }
+        .producto h3 { padding: 20px 0 10px; font-size: 1.2rem; font-weight: 600; color: white; }
+
+        .btn-drive {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 15px 35px;
+            border: 1px solid var(--primary);
+            border-radius: 50px;
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            transition: var(--transition);
+        }
+        .btn-drive:hover { background: var(--primary); color: #000; }
+
+        /* Tabla de Tallas */
+        .table-container { overflow-x: auto; border-radius: 16px; border: 1px solid var(--border); }
+        table { width: 100%; border-collapse: collapse; background: var(--dark-card); }
+        th, td { padding: 20px; text-align: center; border-bottom: 1px solid var(--border); color: var(--gray-text); }
+        th { background-color: #1a1a1a; color: var(--primary); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; }
+        td { color: var(--light-text); }
+
+        /* Personalización */
+        .promo-box {
+            background: var(--dark-card) !important;
+            border: 1px solid var(--border) !important;
+        }
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .step-card {
+            background: rgba(255,255,255,0.03);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+        .step-card h4 { color: var(--primary); margin-bottom: 10px; }
+        .step-card p { color: var(--gray-text); font-size: 0.9rem; }
+        .step-card span { font-size: 2.5rem; display: block; margin-bottom: 10px; }
+
+        /* Contacto */
+        #contacto { background: var(--dark-bg); text-align: center; }
+        .contact-intro { max-width: 600px; margin: 0 auto 40px; font-size: 1.1rem; color: var(--gray-text); }
+        
+        .social-contact-wrapper {
+            max-width: 650px;
+            margin: 0 auto;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .btn-social {
+            flex: 1;
+            min-width: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            padding: 20px;
+            border-radius: 16px;
+            text-decoration: none;
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+        .btn-whatsapp { background-color: var(--whatsapp); }
+        .btn-instagram { background: var(--instagram); }
+        .btn-social:hover { transform: translateY(-5px); filter: brightness(1.2); }
+
+        footer { 
+            text-align: center; 
+            padding: 80px 40px; 
+            background: #000; 
+            color: var(--gray-text); 
+            border-top: 1px solid var(--border);
+        }
+        
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            section { padding: 60px 5%; }
+            h2 { font-size: 2.2rem; }
+            .social-contact-wrapper { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#inicio" class="logo">TIZAER</a>
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#catalogo">Catálogo</a></li>
+            <li><a href="#tallas">Tallas</a></li>
+            <li><a href="#personalizacion">Diseñar</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <section id="inicio">
+        <h1 class="reveal">TU DISEÑO, NUESTRO ESTILO.</h1>
+        <p class="reveal">Impresión de alta calidad y textil premium.</p>
+        <a href="#contacto" class="btn-cta reveal">Hacer mi pedido</a>
+    </section>
+
+    <section id="catalogo">
+        <h2 class="reveal">Modelos Disponibles</h2>
+        <div class="grid-catalogo">
+            <div class="producto reveal">
+                <div class="img-container">
+                    <img src="oversize.jpg" alt="Oversize Premium" onerror="this.src=''">
+                </div>
+                <h3>Oversize Premium</h3>
+            </div>
+            <div class="producto reveal">
+                <div class="img-container">
+                    <img src="boxy-fit.jpg" alt="Boxy Fit" onerror="this.src=''">
+                </div>
+                <h3>Boxy Fit</h3>
+            </div>
+            <div class="producto reveal">
+                <div class="img-container">
+                    <img src="hoodies.jpg" alt="Hoodies" onerror="this.src=''">
+                </div>
+                <h3>Hoodies</h3>
+            </div>
+            <div class="producto reveal">
+                <div class="img-container">
+                    <img src="baggy.jpg" alt="Monos Baggy" onerror="this.src=''">
+                </div>
+                <h3>Monos Baggy</h3>
+            </div>
+        </div>
+        <center>
+            <a href="https://drive.google.com/drive/folders/1ebSa-l-BqItnUsZoQdtP52CIu5P32TGj?usp=sharing" target="_blank" class="btn-drive reveal">📂 Ver Catálogo en Google Drive</a>
+        </center>
+    </section>
+
+    <section id="tallas">
+        <h2 class="reveal">Guía de Tallas</h2>
+        <div class="table-container reveal">
+            <table>
+                <thead>
+                    <tr><th>Talla</th><th>Ancho (cm)</th><th>Largo (cm)</th><th>Manga (cm)</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>S</td><td>53</td><td>65</td><td>28</td></tr>
+                    <tr><td>M</td><td>55</td><td>68</td><td>28</td></tr>
+                    <tr><td>L</td><td>59</td><td>71</td><td>32</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="personalizacion">
+        <h2 class="reveal">Personalización</h2>
+        <div class="promo-box reveal" style="border-radius: 20px; padding: 40px;">
+            <h3 style="margin-bottom: 20px; color: var(--primary);">¿Cómo funciona?</h3>
+            <p style="color: var(--gray-text);">Trabajamos con <b>una semana de anticipación</b> para asegurar la máxima calidad.</p>
+            <div class="steps-container">
+                <div class="step-card"><span>🎨</span><h4>1. Color</h4><p>Elige tu tono favorito de nuestra gama.</p></div>
+                <div class="step-card"><span>✉️</span><h4>2. Diseño</h4><p>Envíanos tu logo o idea creativa.</p></div>
+                <div class="step-card"><span>💳</span><h4>3. Pago</h4><p>Reserva tu cupo en producción.</p></div>
+                <div class="step-card"><span>✨</span><h4>4. Magia</h4><p>¡Nosotros nos encargamos del resto!</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto">
+        <h2 class="reveal">Inicia tu Pedido</h2>
+        <p class="contact-intro reveal">¿Tienes una idea en mente? Haz clic en cualquiera de nuestras redes para atenderte de forma personalizada.</p>
+        
+        <div class="social-contact-wrapper reveal">
+            <a href="https://wa.me/584226007017" target="_blank" class="btn-social btn-whatsapp">
+                <i class="fab fa-whatsapp fa-2x"></i> WhatsApp Directo
+            </a>
+            <a href="https://www.instagram.com/tiza.er/" target="_blank" class="btn-social btn-instagram">
+                <i class="fab fa-instagram fa-2x"></i> Instagram DM
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="logo" style="color: var(--primary); margin-bottom: 10px;">TIZAER</div>
+        <p>&copy; 2026 Tizaer. Personalización Premium.</p>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
